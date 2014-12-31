@@ -39,7 +39,9 @@ Remove the following `<link>` and `<script>` tags from your `index.html` files -
 </html>
 ```
 
-```
+And in your tests' dummy app:
+
+```html
 <!-- tests/dummy/app/index.html -->
 <!DOCTYPE html>
 <html>
