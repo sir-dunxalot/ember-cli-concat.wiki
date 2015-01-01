@@ -14,7 +14,7 @@ var app = new EmberApp({
     header: null,
     outputDir: 'assets',
     outputFileName: 'app',
-    scriptsContentFor: 'body-footer',
+    scriptsContentFor: 'body',
     stylesContentFor: 'head-footer',
     useSelfClosingTags: false,
     wrapScriptsInFunction: true
@@ -120,22 +120,11 @@ default  | 'app'
 
 The name of the Ember CLI content-for hook to use to add scripts to your app. The content-for hooks are generally found in index.html files.
 
-If you're using an Ember CLI version **below** 1.4.0 you should set this value to `body`:
-
-```js
-// Ember CLI less than v1.4.0
-var app = new EmberApp({
-  emberCliConcat: {
-    scriptsContentFor: 'body'
-  }
-});
-```
-
 Property | Value
 ---------|--------
 name     | scriptsContentFor
 type     | String
-default  | 'body-footer'
+default  | 'body'
 
 
 ## stylesContentFor

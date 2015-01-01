@@ -99,14 +99,13 @@ And in your tests' dummy app:
 
 ## Old Versions of Ember CLI
 
-As previously stated, if you are using a version of Ember CLI less than 1.4.0 you will need to define a couple of options as follows:
+As previously stated, if you are using a version of Ember CLI less than 1.4.0 you will need to define the `stylesContentFor` option as follows:
 
 ```js
 // Brocfile.js
 var app = new EmberApp({
   emberCliConcat: {
-    scriptsContentFor: 'body',
-    stylesContentFor: 'head',
+    stylesContentFor: 'head'
   }
 });
 ```
