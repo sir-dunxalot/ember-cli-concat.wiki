@@ -10,7 +10,7 @@ var app = new EmberApp({
   emberCliConcat: {
     enabled: true,
     footer: null,
-    forceConcatination: false,
+    forceConcatenation: false,
     header: null,
     outputDir: 'assets',
     outputFileName: 'app',
