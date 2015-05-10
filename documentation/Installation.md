@@ -1,10 +1,12 @@
-Install via NPM:
+## Step 1: Install via NPM
 
 ```
 ember install ember-cli-concat
 ```
 
-Now, replace the `<script>` and `<link rel="stylesheet">` tags for `vendor` and `app-name` in your app
+## Step 2: Update `app/index.html`
+
+Replace the `<script>` and `<link rel="stylesheet">` tags for `vendor` and `app-name` in your app
 s index.html file with `{{content-for 'concat-js'}}` and `{{content-for 'concat-css'}}`, respectively:
 
 ```hbs
@@ -31,6 +33,4 @@ s index.html file with `{{content-for 'concat-js'}}` and `{{content-for 'concat-
 
 This addon will add the necessary tags depending on your options setup.
 
-------
-
-Next: [[Usage]]
+Please note, you should **not** change the template located at `tests/index.html`.
