@@ -1,4 +1,3 @@
 - [[Documentation|Home]]
   - [[Installation]]
   - [[Usage]]
-  - [[Options]]
