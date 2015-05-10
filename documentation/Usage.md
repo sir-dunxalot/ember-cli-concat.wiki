@@ -43,7 +43,7 @@ module.exports = app.toTree();
 
 You can have different concatenation settings for each environment. You can do this as follows:
 
-```
+```js
 /* jshint node: true */
 /* global require, module */
 
