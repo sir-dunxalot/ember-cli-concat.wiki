@@ -39,18 +39,9 @@ var app = new EmberAddon({
 module.exports = app.toTree();
 ```
 
-## Options
+## Environments
 
-- [enabled](#enabled)
-- [outputDir](#outputdir)
-- [outputFileName](#outputfilename)
-- [useSelfClosingTags](#useselfclosingtags)
-- [wrapScriptsInFunction](#wrapscriptsinfunction)
-- [concat (extension specific)](#concat)
-- [contentFor (extension specific)](#contentfor)
-- [footer (extension specific)](#footer)
-- [header (extension specific)](#header)
-- [preserveOriginal (extension specific)](#preserveoriginal)
+You can have different concatenation settings for each environment. You can do this as follows:
 
 ```
 /* jshint node: true */
@@ -85,9 +76,18 @@ var app = new EmberAddon(options);
 module.exports = app.toTree();
 ```
 
-## The Options
+## Options
 
-Each option is explained in more detail below:
+- [enabled](#enabled)
+- [outputDir](#outputdir)
+- [outputFileName](#outputfilename)
+- [useSelfClosingTags](#useselfclosingtags)
+- [wrapScriptsInFunction](#wrapscriptsinfunction)
+- [concat (extension specific)](#concat)
+- [contentFor (extension specific)](#contentfor)
+- [footer (extension specific)](#footer)
+- [header (extension specific)](#header)
+- [preserveOriginal (extension specific)](#preserveoriginal)
 
 ### enabled
 
