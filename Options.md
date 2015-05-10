@@ -9,11 +9,11 @@ Previous: [[Usage]]
 - [outputFileName](#outputfilename)
 - [useSelfClosingTags](#useselfclosingtags)
 - [wrapScriptsInFunction](#wrapscriptsinfunction)
-- [concat (extension specific)](#concat)
-- [contentFor (extension specific)](#contentfor)
-- [footer (extension specific)](#footer)
-- [header (extension specific)](#header)
-- [preserveOriginal (extension specific)](#preserveoriginal)
+- [concat](#concat) (extension specific)
+- [contentFor](#contentfor) (extension specific)
+- [footer](#footer) (extension specific)
+- [header](#header) (extension specific)
+- [preserveOriginal](#preserveoriginal) (extension specific)
 
 ### enabled
 
