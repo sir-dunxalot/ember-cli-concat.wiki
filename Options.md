@@ -1,3 +1,7 @@
+Previous: [[Usage]]
+
+------
+
 ## Options
 
 - [enabled](#enabled)
@@ -95,3 +99,7 @@ JS Default: `true`
 Type: Boolean
 
 Whether or not to keep the original `vendor` and `app-name` file for each extension regardless of whether or not they are concatenated. This option is useful if you would like to concatenate files in a development environment but want to use the `/tests` route for Ember testing.
+
+------
+
+Previous: [[Usage]]
