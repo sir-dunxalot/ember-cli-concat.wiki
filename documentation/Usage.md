@@ -6,7 +6,7 @@ Previous: [[Installation]] | Next: [[Options]]
 
 After installing this addon you will be able to set many options in your `Brocfile.js` to control the concatenation of javascript and CSS in your app. The default options are shown below
 
-```
+```js
 // Brocfile.js
 
 var EmberAddon = require('ember-cli/lib/broccoli/ember-addon');
