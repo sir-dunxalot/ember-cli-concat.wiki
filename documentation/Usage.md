@@ -2,115 +2,167 @@ Previous: [[Installation]] | Next: [[Options]]
 
 ------
 
-As this is an Ember addon it will run on your build tree automatically. However, you will have to make a couple of changes to your `index.html` files to avoid requesting non-existent files in the browser.
+## Default Options
 
-Please note, if you are using an Ember CLI version less than 1.4.0 an [additional setup step is required](#old-verions-of-ember-cli).
+After installing this addon you will be able to set many options in your `Brocfile.js` to control the concatenation of javascript and CSS in your app. The default options are shown below
 
-Remove the following `<link>` and `<script>` tags from your `index.html` files - don't worry this addon will request the assets on the fly.
-
-```html
-<!-- app/index.html -->
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>App Name</title>
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    {{content-for 'head'}}
-
-    <!-- Removed -->
-    <!-- <link rel="stylesheet" href="assets/vendor.css"> -->
-    <!-- <link rel="stylesheet" href="assets/app-name.css"> -->
-
-    {{content-for 'head-footer'}}
-  </head>
-  <body>
-    {{content-for 'body'}}
-
-    <!-- Removed -->
-    <!-- <script src="assets/vendor.js"></script> -->
-    <!-- <script src="assets/app-name.js"></script> -->
-
-    {{content-for 'body-footer'}}
-  </body>
-</html>
 ```
-
-And in your tests' dummy app:
-
-```html
-<!-- tests/dummy/app/index.html -->
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>App Name</title>
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    {{content-for 'head'}}
-    {{content-for 'test-head'}}
-
-    <!-- Removed -->
-    <!-- <link rel="stylesheet" href="assets/vendor.css"> -->
-    <!-- <link rel="stylesheet" href="assets/app-name.css"> -->
-    <!-- <link rel="stylesheet" href="assets/test-support.css"> -->
-    <style>
-      #ember-testing-container {
-        position: absolute;
-        background: white;
-        bottom: 0;
-        right: 0;
-        width: 640px;
-        height: 384px;
-        overflow: auto;
-        z-index: 9999;
-        border: 1px solid #ccc;
-      }
-      #ember-testing {
-        zoom: 50%;
-      }
-    </style>
-
-    {{content-for 'head-footer'}}
-    {{content-for 'test-head-footer'}}
-  </head>
-  <body>
-
-    {{content-for 'body'}}
-    {{content-for 'test-body'}}
-
-    <!-- Removed -->
-    <!-- <script src="assets/vendor.js"></script> -->
-    <!-- <script src="assets/test-support.js"></script> -->
-    <!-- <script src="assets/app-name.js"></script> -->
-    <script src="testem.js"></script>
-    <script src="assets/test-loader.js"></script>
-
-    {{content-for 'body-footer'}}
-    {{content-for 'test-body-footer'}}
-  </body>
-</html>
-```
-
-## Old Versions of Ember CLI
-
-As previously stated, if you are using a version of Ember CLI less than 1.4.0 you will need to define the `stylesContentFor` option as follows:
-
-```js
 // Brocfile.js
-var app = new EmberApp({
+
+var EmberAddon = require('ember-cli/lib/broccoli/ember-addon');
+var app = new EmberAddon({
   emberCliConcat: {
-    stylesContentFor: 'head'
+    enabled: true,
+    outputDir: 'assets',
+    outputFileName: 'app',
+    useSelfClosingTags: false,
+    wrapScriptsInFunction: false,
+
+    js: {
+      concat: false,
+      contentFor: 'concat-js',
+      footer: null,
+      header: null,
+      preserveOriginal: true
+    },
+
+    css: {
+      concat: false,
+      contentFor: 'concat-css',
+      footer: null,
+      header: null,
+      preserveOriginal: true
+    },
   }
 });
+
+module.exports = app.toTree();
 ```
 
-This is because the `head-footer` and `body-footer` types of `{{content-for}}` weren't introduced until [Ember CLI 1.4.0](https://github.com/ember-cli/ember-cli/releases/tag/v0.1.4).
+## Options
+
+[enabled](#enabled)
+[outputDir](#outputDir)
+[outputFileName](#outputFileName)
+[useSelfClosingTags](#useSelfClosingTags)
+[wrapScriptsInFunction](#wrapScriptsInFunction)
+[concat (extension specific)](#concat)
+[contentFor (extension specific)](#contentFor)
+[footer (extension specific)](#footer)
+[header (extension specific)](#header)
+[preserveOriginal (extension specific)](#preserveOriginal)
+
+```
+/* jshint node: true */
+/* global require, module */
+
+var EmberAddon = require('ember-cli/lib/broccoli/ember-addon');
+var environment = process.env.EMBER_ENV;
+
+var options = {
+  storeConfigInMeta: false,
+  fingerprint: {
+    enabled: false,
+  },
+  emberCliConcat: {
+    /* Test custom options here */
+  }
+};
+
+if (environment === 'production') {
+  options.emberCliConcat = {
+    css: {
+      concat: true
+    },
+    js: {
+      concat: true
+    }
+  }
+}
+
+var app = new EmberAddon(options);
+
+module.exports = app.toTree();
+```
+
+## The Options
+
+Each option is explained in more detail below:
+
+### enabled
+
+Default: `true`
+
+Whether or not the addon should be enabled regardless or whether it's installed.
+
+### outputDir
+
+Default: `assets`
+
+The directory to place asset files into.
+
+### outputFileName
+
+Default: `app`
+
+The name of the file in the `outputDir` directory to save concatenated files as.
+
+### useSelfClosingTags
+
+Default: `false`
+
+Whether or not to use self closing tags for `<link rel="stylesheet" />`.
+
+### wrapScriptsInFunction
+
+Default: `false`
+
+Whether or not to wrap the content of script files in a function.
+
+### concat
+
+**Extension specific (css.concat or js.concat)**
+
+CSS Default: `false`
+JS Default: `false`
+
+Whether or not to concatenate the `app-name` and `vendor` files into a single file at `<outputDir>/<outputFileName>.<extension>`.
+
+### contentFor
+
+**Extension specific (css.contentFor or js.contentFor)**
+
+CSS Default: `'concat-css'`
+JS Default: `'concat-js'`
+
+The `{{content-for}}` hook in `app/index.html` to place the style or script tags.
+
+### footer
+
+**Extension specific (css.footer or js.footer)**
+
+CSS Default: `null`
+JS Default: `null`
+
+A string to append to the start of each the concatenated file for the extension. Most likely you would use this for a comment containing copyright or owner info.
+
+### header
+
+**Extension specific (css.header or js.header)**
+
+CSS Default: `null`
+JS Default: `null`
+
+A string to append to the end of each the concatenated file for the extension. Most likely you would use this for a comment containing copyright or owner info.
+
+### preserveOriginal
+
+**Extension specific (css.preserveOriginal or js.preserveOriginal)**
+
+CSS Default: `true`
+JS Default: `true`
+
+Whether or not to keep the original `vendor` and `app-name` file for each extension regardless of whether or not they are concatenated. This option is useful if you would like to concatenate files in a development environment but want to use the `/tests` route for Ember testing.
 
 ------
 
