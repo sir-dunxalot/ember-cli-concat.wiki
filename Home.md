@@ -14,8 +14,8 @@ If you have any issues or feature requests, please [open an issue](https://githu
 
 ## Development
 
-The test suite can be ran as follows:
+The test suite, which runs at the Broccoli level using Mocha and Chai, can be ran as follows:
 
-```
-ember test
+```shell
+npm test
 ```
