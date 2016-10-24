@@ -18,7 +18,7 @@ module.exports = function(defaults) {
       outputFileName: 'app',
       useSelfClosingTags: false,
       wrapScriptsInFunction: false,
-      treeTypes: ['all']
+      treeTypes: ['all'],
 
       js: {
         concat: false,
