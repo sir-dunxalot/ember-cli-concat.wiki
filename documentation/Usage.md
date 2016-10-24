@@ -4,39 +4,41 @@ Previous: [[Installation]] | Next: [[Options]]
 
 ## Default Options
 
-After installing this addon you will be able to set many options in your `Brocfile.js` to control the concatenation of javascript and CSS in your app. The default options are shown below
+After installing this addon you will be able to set many options in your `Brocfile.js` / `ember-cli-build.js` to control the concatenation of javascript and CSS in your app. The default options are shown below
 
 ```js
-// Brocfile.js
+// ember-cli-build.js
 
-var EmberAddon = require('ember-cli/lib/broccoli/ember-addon');
-var app = new EmberAddon({
-  emberCliConcat: {
-    enabled: true,
-    outputDir: 'assets',
-    outputFileName: 'app',
-    useSelfClosingTags: false,
-    wrapScriptsInFunction: false,
+var EmberApp = require('ember-cli/lib/broccoli/ember-app');
+module.exports = function(defaults) {
+  var app = new EmberApp(defaults, {
+    emberCliConcat: {
+      enabled: true,
+      outputDir: 'assets',
+      outputFileName: 'app',
+      useSelfClosingTags: false,
+      wrapScriptsInFunction: false,
+      treeTypes: ['all']
 
-    js: {
-      concat: false,
-      contentFor: 'concat-js',
-      footer: null,
-      header: null,
-      preserveOriginal: true
-    },
+      js: {
+        concat: false,
+        contentFor: 'concat-js',
+        footer: null,
+        header: null,
+        preserveOriginal: true
+      },
 
-    css: {
-      concat: false,
-      contentFor: 'concat-css',
-      footer: null,
-      header: null,
-      preserveOriginal: true
-    },
-  }
-});
-
-module.exports = app.toTree();
+      css: {
+        concat: false,
+        contentFor: 'concat-css',
+        footer: null,
+        header: null,
+        preserveOriginal: true
+      },
+    }
+  });
+  return app.toTree();
+};
 ```
 
 ## Environments
