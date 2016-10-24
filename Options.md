@@ -9,6 +9,7 @@ Previous: [[Usage]]
 - [outputFileName](#outputfilename)
 - [useSelfClosingTags](#useselfclosingtags)
 - [wrapScriptsInFunction](#wrapscriptsinfunction)
+- [treeTypes](#treetypes)
 - [concat](#concat) (extension specific)
 - [contentFor](#contentfor) (extension specific)
 - [footer](#footer) (extension specific)
@@ -49,6 +50,13 @@ Whether or not to use self closing tags for `<link rel="stylesheet" />`.
 - Type: Boolean
 
 Whether or not to wrap the content of script files in a function.
+
+### treeTypes
+
+- Default: `['all']`
+- Type: String[]
+
+Asset concatenation would happen in `postprocessTree` hook which is in turn ran by [`addonPostprocessTree`](https://ember-cli.com/api/classes/EmberApp.html#method_addonPostprocessTree) of `EmberApp`. The addons `postprocessTree` is ran for every tree type that normal app would generate: `template`, `js`, `css` and additionally it would run for trees already merged by own `ember-cli` pipeline (`all`). The `treeTypes` option specifies for which types of Broccoli trees asset concatenation should be ran. By default this addon properly handles trees of type `all` which would include `js` and `css` assets in the input folder. For any other setting (example would be `template`) the `js` and `css` files required by this addon, namely `vendor.js`/`vendor.css` and `app-name.js`/`app-name.css` might be not found in the addon input folder and `ember-cli-concat` would raise a compile Error. Generally `ember-cli-concat` is meant to be used with default option and apply its concatenation only to the tree of type `all` which would usually include `vendor.js`/`vendor.css` and `app-name.js`/`app-name.css` that are required for this addon to function properly. 
 
 ### concat
 
