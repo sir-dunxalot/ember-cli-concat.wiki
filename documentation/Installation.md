@@ -1,6 +1,6 @@
 ## Step 1: Install via NPM
 
-```
+```bash
 ember install ember-cli-concat
 ```
 
@@ -29,6 +29,25 @@ s index.html file with `{{content-for 'concat-js'}}` and `{{content-for 'concat-
     {{content-for 'body-footer'}}
   </body>
 </html>
+```
+
+##Step 3: Enable in ember-cli-build.js
+
+```js
+module.exports = function(defaults) {
+  var app = new EmberApp(defaults, {
+    emberCliConcat: {
+      js: {
+        concat: true
+      },
+      css: {
+        concat: true
+      }
+    }
+  });
+
+  return app.toTree();
+};
 ```
 
 This addon will add the necessary tags depending on your options setup.
