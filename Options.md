@@ -111,6 +111,8 @@ Whether or not to keep the original `vendor` and `app-name` file for each extens
 
 ### useAsync
 
+**Extension specific (js.useAsync)**
+
 - JS Default: `false`
 - Type: Boolean
 
