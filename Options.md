@@ -15,6 +15,7 @@ Previous: [[Usage]]
 - [footer](#footer) (extension specific)
 - [header](#header) (extension specific)
 - [preserveOriginal](#preserveoriginal) (extension specific)
+- [useAsync](#useasync) (only for javascript)
 
 ### enabled
 
@@ -107,6 +108,13 @@ A string to append to the end of each the concatenated file for the extension. M
 - Type: Boolean
 
 Whether or not to keep the original `vendor` and `app-name` file for each extension regardless of whether or not they are concatenated. This option is useful if you would like to concatenate files in a development environment but want to use the `/tests` route for Ember testing.
+
+### useAsync
+
+- JS Default: `false`
+- Type: Boolean
+
+Whether or not to use `<script async>`
 
 ------
 
