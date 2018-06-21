@@ -31,7 +31,7 @@ s index.html file with `{{content-for 'concat-js'}}` and `{{content-for 'concat-
 </html>
 ```
 
-##Step 3: Enable in ember-cli-build.js
+## Step 3: Enable in ember-cli-build.js
 
 ```js
 module.exports = function(defaults) {
