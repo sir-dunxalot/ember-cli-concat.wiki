@@ -16,6 +16,7 @@ Previous: [[Usage]]
 - [header](#header) (extension specific)
 - [preserveOriginal](#preserveoriginal) (extension specific)
 - [useAsync](#useasync) (only for javascript)
+- [preLoad](#preload) (only for CSS)
 
 ### enabled
 
@@ -116,7 +117,25 @@ Whether or not to keep the original `vendor` and `app-name` file for each extens
 - JS Default: `false`
 - Type: Boolean
 
-Whether or not to use `<script async>`
+Whether to use `<script async>`.
+
+### useDefer
+
+**Extension specific (js.useDefer)**
+
+- JS Default: `false`
+- Type: Boolean
+
+Whether to use `<script defer>`.
+
+### preLoad
+
+**Extension specific (css.preLoad)**
+
+- CSS Default: `false`
+- Type: Boolean
+
+Whether to use `<link rel="preload">`.
 
 ------
 
